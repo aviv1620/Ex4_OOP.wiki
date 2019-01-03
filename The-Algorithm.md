@@ -3,6 +3,7 @@ if you know hebrew but you have RTL(right to left) problem see the [PlayAutoAlgo
 
 <p dir='rtl' align='right'>
 מערכת זו אני יסביר ב2 חלקים. הראשון היא עיצוב המחלקות והשני הוא האלגוריתם.
+
 ![map game](https://raw.githubusercontent.com/aviv1620/Ex4_OOP/master/doc/data/1.jpg)
 </p>
 
@@ -11,13 +12,15 @@ if you know hebrew but you have RTL(right to left) problem see the [PlayAutoAlgo
 ![map game](https://raw.githubusercontent.com/aviv1620/Ex4_OOP/master/doc/data/2.png)
 
 <p dir='rtl' align='right'>
-המשחק רץ על תרד בשם PlayRunnable אשר מקבל כפרמטר משתנה מסוג Boolean אשר אומר לו האם לשחק אוטומטית או על ידי העכבר. תהליכון(thread) זה נוצר על ידי MyFrame ונקרא כאשר לוחצים על הכפתור play manual או PlayAuto. למידע נוסף יש את הדיאגרמה של הפרויקט. במידה והמשתנה הוא false התרד יריץ אלגוריתם אשר מקבל את כל הנתונים במשחק ויחזיר זווית אליה השחקן צריך ללכת. במידה וערך של משתנה זה הוא true הזווית תהיה פשוט מהנקודה בא העכבר נמצא. האלגוריתם יחשב בפונקציה סטטית execute אשר נמצאת במחלקת PlayAuto. במחלקה זו יהיו כול הפונקציות הקשורות לאלגוריתם והיא תקרא גם לפונקציות  העושות Dijkstra. פונקציות אלה נלקחו מהאתר baeldung.com.נכתב 
+המשחק רץ על תרד בשם PlayRunnable אשר מקבל כפרמטר משתנה מסוג Boolean אשר אומר לו האם לשחק אוטומטית או על ידי העכבר. תהליכון(thread) זה נוצר על ידי MyFrame ונקרא כאשר לוחצים על הכפתור play manual או PlayAuto. למידע נוסף יש את הדיאגרמה של הפרויקט. במידה והמשתנה הוא false התרד יריץ אלגוריתם אשר מקבל את כל הנתונים במשחק ויחזיר זווית אליה השחקן צריך ללכת. במידה וערך של משתנה זה הוא true הזווית תהיה פשוט מהנקודה בא העכבר נמצא. האלגוריתם יחשב בפונקציה סטטית execute אשר נמצאת במחלקת PlayAuto. במחלקה זו יהיו כול הפונקציות הקשורות לאלגוריתם והיא תקרא גם לפונקציות  העושות Dijkstra. פונקציות אלה נלקחו מהאתר baeldung.com.
 
 
 ![map game](https://raw.githubusercontent.com/aviv1620/Ex4_OOP/master/doc/data/3.png)
 
+<p dir='rtl' align='right'>
 אני הוספתי בעצמי עוד 2 משתנים למחלקה Node בהם אני ישתמש. הראשון הוא flag האומר אם הנקודה היא נקודה שאני צריך להגיע עליה או לא. השני זה הנקודה במיקום על המפה.
 </p>
+
 # האלגוריתם
 
 ![map game](https://raw.githubusercontent.com/aviv1620/Ex4_OOP/master/doc/data/4.png)
@@ -43,7 +46,10 @@ execute(game):
 
 ```
 
+<p dir='rtl' align='right'>
 מחזיר את הנקודה הכי קרובה ליה הפקמן צריך ללכת.
+</p>
+
 ```
 firstPoint(node):
 
@@ -53,7 +59,11 @@ firstPoint(node):
 	a.return node.point
 
 ```
+
+<p dir='rtl' align='right'>
 בונה את הצמתים. אני יקח אתגר לצייר את הצמתים על המפה כדי שאני יוכל לבדוק שהפונקציה עובדת. הציור על המפה במשחק יקרה רק על ידי הפעלת ציאט.
+</p>
+
 ```
 makeNodes(game):
 1.nodes[*]; // build dynamic array
@@ -62,7 +72,11 @@ makeNodes(game):
 4.destinationNodes(nodes [*],game)
 
 ```
+
+<p dir='rtl' align='right'>
 בנה את כול הצמתים גם אם הם על קיר. נוריד אותם בפונקציה אחר-כך.
+</p>
+
 ```
 buildNodes(nodes[*],game):
 
@@ -86,7 +100,11 @@ buildNodes(nodes[*],game):
 	h.nodes[i++] = new Node(“box”, false, Point)
 
 ```
+
+<p dir='rtl' align='right'>
 מסיר צמתים הנמצאים בתוך הקירות כי Me לא יכול להגיע אליהם.
+</p>
+
 ```
 removeBoxNodes(nodes[*],game):
 
@@ -96,7 +114,11 @@ removeBoxNodes(nodes[*],game):
 			1.remove(nodes[i--])
 
 ```
+
+<p dir='rtl' align='right'>
 מחבר את הצמתים
+</p>
+
 ```
 destinationNodes(nodes[*],game):
 1.for(i = 0 to size(nodes))
@@ -105,7 +127,11 @@ destinationNodes(nodes[*],game):
 			1.nodes[i]. addDestination(nodes[j], distance(nodes[i], nodes[j]))))
 
 ```
+
+<p dir='rtl' align='right'>
 בודק האם יש קופסא באמצע. עובד לפי גאומטריה אנליטית. יש לשים לב שבקורדינציות פולריות ציר x וציר y מתחלפים.
+</p>
+
 ```
 isBoxMiddle(pA,pB,game):
 ```
