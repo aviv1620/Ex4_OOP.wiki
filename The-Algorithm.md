@@ -26,19 +26,10 @@ if you know hebrew but you have RTL(right to left) problem see the [PlayAutoAlgo
 באלגוריתם זה אני הולך לשלוח את Me אל הפרי הכי קרוב או אל הפקמן הכי קרוב. האלגוריתם מחשב מרחק של המסלול הכולל ולא רק דיסטנס בין 2 נקודות. הדרך בא Me יודע איך לעקוף את הקירות היא בכך שהוא עובר דרך צמתים המובילים אותו אל הפרי. חישוב המסלול דרך צמתים יתבצע על ידי דייקסטרה. אני יכתוב את האלגוריתם המייצר את הצמתים. לאחר מכן אני יעבור על כול הצמתים עליהם אני צריך להגיע וישלח את Me לצומת הכי קרוב. בקוד ה-java התבספו שיפורים שאינם מפועים בפסאודו קוד שהם: עקיפת הרוחות, ציור נקודות על המפה, ציור קווים על המפה והתחשבות במקרה קצה בוא קופסא חורגת מגבולות הלוח. עקיפת הרוחות תתבצע על ידי ריבוע אותו אני יצייר על הרוח. 
 </p>
 
-pseudo code:
-execute(game):
 
-1.	nodes[*] = makeNodes(game)
-2.	nodes[*] = calculateShortestPathFromSource(nodes[*],nodes[0]) //nodes[0] is Me.
-3.	double distance = ∞
-4.	double angle;
-5.	for(i = 0 to size(Nodes))
-a.	if(nodes[i].flag)
-i.	if(nodes[i].distance < distance )
-1.	distance = nodes[i].distance
-2.	angle = azimute(game.me, firstPoint(Nodes[i]) )
-6.	return angle
+
+
+
 
 
 
